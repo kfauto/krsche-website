@@ -2,6 +2,7 @@
 import Default from "../layouts/Default.astro";
 import { getCollection } from "astro:content";
 import Image from "../components/MyImage.astro";
+import { parseBlogDate } from "../utils/date";
 
 const entries = await getCollection("blog");
 const images = import.meta.glob("/src/content/blog/images/*.{jpeg,jpg,png,gif,svg}");
@@ -11,7 +12,7 @@ const images = import.meta.glob("/src/content/blog/images/*.{jpeg,jpg,png,gif,sv
   <div class="mx-auto mt-8 max-w-7xl xxs:px-1 sm:mt-12 sm:px-3">
     {
       entries
-        .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
+        .sort((a, b) => parseBlogDate(b.data.date) - parseBlogDate(a.data.date))
         .map((entry) => (
           <a href={`/blog/${entry.id}`}>
             <div class="my-12 grid items-center lg:grid-cols-2">
