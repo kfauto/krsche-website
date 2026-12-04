@@ -17,8 +17,9 @@ const images = import.meta.glob("/src/content/projects/images/**/*.{jpeg,jpg,png
             <div class="flex w-full flex-col">
               <div class="flex h-64 w-full flex-row">
                 {entry.data.titleImages.map((image) => (
+                  // alt is empty on purpose: the image is part of the same link as the project title, which already names the link
                   <Image
-                    src={images[`/src/content/projects/images/${image}`]()}
+                    src={images[`/src/content/projects/images/${image.src}`]()}
                     className="h-full w-1 grow object-cover"
                     width="800"
                     height="1200"

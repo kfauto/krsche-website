@@ -10,7 +10,10 @@ const projectsCollection = defineCollection({
     title: z.string(),
     summary: z.string(),
     tags: z.array(z.string()),
-    titleImages: z.array(z.string()),
+    // "src" is relative to src/content/projects/images, "alt" describes the image for people who cannot see it
+    titleImages: z.array(
+      z.object({ src: z.string(), alt: z.string().trim().min(1) }),
+    ),
   }),
 });
 
@@ -22,6 +25,8 @@ const blogCollection = defineCollection({
     date: z.string().regex(BLOG_DATE_PATTERN, "date must be in the format DD.MM.YYYY"),
     tags: z.array(z.string()),
     image: z.string(),
+    // describes the title image for people who cannot see it
+    imageAlt: z.string().trim().min(1),
   }),
 });
 

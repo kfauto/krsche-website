@@ -1,6 +1,7 @@
 ---
 title: "Buying the right M.2 WiFi Card for your PC is more complicated than you think!"
 image: 2026-04-05-notebook-sketch.jpg
+imageAlt: "Notebook sketch for the M.2 WiFi card post"
 timetoreadmins: 2
 slug: m2-wifi-card-chaos
 date: 05.04.2026

@@ -25,6 +25,6 @@ const image = images[`../../content/blog/images/${entry.data.image}`]();
     <span>{entry.data.timetoreadmins} min read</span>
   </div>
   <Tags tags={entry.data.tags} className="mt-3" />
-  <Image src={image} alt="title image" className="w-full" width="1920" height="1080" />
+  <Image src={image} alt={entry.data.imageAlt} className="w-full" width="1920" height="1080" />
   <Content />
 </Markdown>

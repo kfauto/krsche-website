@@ -1,6 +1,7 @@
 ---
 title: "voicedesk: a small web UI for my own speech servers"
 image: 2026-12-02-voicedesk-speech-to-text.png
+imageAlt: "voicedesk's Speech to Text tab after transcribing a six-second recording in 3.2 seconds"
 timetoreadmins: 5
 slug: voicedesk
 date: 02.12.2026

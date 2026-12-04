@@ -18,6 +18,7 @@ const images = import.meta.glob("/src/content/blog/images/*.{jpeg,jpg,png,gif,sv
           <a href={`/blog/${entry.id}`}>
             <div class="my-12 grid items-center lg:grid-cols-2">
               <div class="">
+                {/* alt is empty on purpose: the image is part of the same link as the post title, which already names the link */}
                 <Image
                   src={images[`/src/content/blog/images/${entry.data.image}`]()}
                   className="object-cover w-full h-80"
