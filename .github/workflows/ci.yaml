@@ -9,10 +9,10 @@ jobs:
   commitlint:
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0 
-      - uses: actions/setup-node@v2
+      - uses: actions/setup-node@v7
       - run: sudo npm install --global @commitlint/{config-conventional,cli}@17
       - if: github.event_name == 'pull_request'
         name: commitlint (pr)
@@ -34,12 +34,13 @@ jobs:
   build:
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           lfs: true
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20.x
+          # Astro 6 requires Node >= 22.12; the build fails on Node 20.
+          node-version: 24.x
       - run: npm ci
       - run: npm run build
 
@@ -52,10 +53,10 @@ jobs:
       issues: write         # for commenting on related issues
       pull-requests: write  # for commenting on related pull-requests
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # semantic release needs all the history
-      - uses: actions/setup-node@v2
+      - uses: actions/setup-node@v7
       - run: sudo npm install --global conventional-changelog-conventionalcommits@5 semantic-release@19
       - name: Release
         env:
