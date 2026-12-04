@@ -6,11 +6,19 @@ import type { MarkdownHeading } from "astro";
 const lgBreakPointPx = 1024;
 
 interface Props {
+  /** Title of the page without the site name, used for the <title> tag. */
   title?: string;
+  /** Meta description of the page. */
+  description?: string;
+  /** Text of the first entry in the table of contents, which links to the heading with the id `titleSlug`. */
+  tocTitle?: string;
   titleSlug?: string;
   tocHeadings?: MarkdownHeading[];
+  /** Set by Astro when this layout is used via the `layout` frontmatter field of a markdown page. */
+  frontmatter?: { title?: string; description?: string };
 }
-const { tocHeadings = [], title = "Overview", titleSlug = "" } = Astro.props;
+const { tocHeadings = [], tocTitle = "Overview", titleSlug = "", frontmatter } = Astro.props;
+const { title = frontmatter?.title, description = frontmatter?.description } = Astro.props;
 
 const proseCSS = [
   "prose-headings:before:relative",
@@ -30,12 +38,12 @@ if (tocEnabled) {
   tocHeadings.unshift({
     depth: 1,
     slug: titleSlug,
-    text: title,
+    text: tocTitle,
   });
 }
 ---
 
-<RootWithHeaderAndFooter>
+<RootWithHeaderAndFooter title={title} description={description}>
   <div class="mx-auto flex w-full max-w-screen-xl flex-col justify-around pb-4 lg:flex-row-reverse lg:justify-start">
     {
       tocEnabled && (

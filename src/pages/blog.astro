@@ -6,9 +6,11 @@ import { parseBlogDate } from "../utils/date";
 
 const entries = await getCollection("blog");
 const images = import.meta.glob("/src/content/blog/images/*.{jpeg,jpg,png,gif,svg}");
+
+const description = "Blog posts by Fabian Kirschner about developer workflow, Linux and networking, PC hardware and self-hosted speech and AI servers.";
 ---
 
-<Default>
+<Default title="Blog" description={description}>
   <div class="mx-auto mt-8 max-w-7xl xxs:px-1 sm:mt-12 sm:px-3">
     {
       entries

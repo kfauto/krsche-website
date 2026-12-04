@@ -1,5 +1,6 @@
 ---
 title: "TCPDump: How to find out which network requests are made by your tools?"
+description: "How to capture network traffic with tcpdump to see which URLs a tool like docker pull tries to access, so you can allow them in your firewall."
 image: 2024-08-20-tcpdump-askubuntu.png
 timetoreadmins: 5
 slug: tcpdump-observe-network-requests

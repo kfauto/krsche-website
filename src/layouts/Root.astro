@@ -1,26 +1,26 @@
 ---
 import '../styles/global.css';
+import { SITE_DESCRIPTION, buildPageTitle } from "../utils/seo";
 
 interface Props {
+  /** Title of the page without the site name, e.g. "Blog". Leave it out on the home page. */
   title?: string;
+  /** Meta description of the page. Falls back to the site-wide description. */
+  description?: string;
 }
 
-const slugNoSlash = Astro.url.pathname.substring(1);
-const pageName = slugNoSlash == "" ? "Home" : slugNoSlash.charAt(0).toUpperCase() + slugNoSlash.substring(1);
-const defaultTitle = "KF | " + pageName;
-
-const { title = defaultTitle } = Astro.props;
+const { title, description } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content="" />
+    <meta name="description" content={description?.trim() || SITE_DESCRIPTION} />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
+    <title>{buildPageTitle(title)}</title>
   </head>
   <body class="">
     <slot />

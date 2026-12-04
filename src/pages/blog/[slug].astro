@@ -2,6 +2,7 @@
 import { getEntry, render } from "astro:content";
 import Markdown from "../../layouts/Markdown.astro";
 import Image from "../../components/MyImage.astro";
+import { excerptFromMarkdown } from "../../utils/seo";
 
 const { slug } = Astro.params;
 if (slug === undefined) {
@@ -12,12 +13,13 @@ if (entry === undefined) {
   return Astro.redirect("/404");
 }
 const { Content } = await render(entry);
+const description = entry.data.description ?? excerptFromMarkdown(entry.body ?? "");
 
 const images = import.meta.glob("../../content/blog/images/*.{jpeg,jpg,png,gif,svg}");
 const image = images[`../../content/blog/images/${entry.data.image}`]();
 ---
 
-<Markdown>
+<Markdown title={entry.data.title} description={description}>
   <h1>{entry.data.title}</h1>
   <div class="-mt-6 flex justify-start gap-x-4 align-middle text-sm text-slate-400">
     <span>{entry.data.date}</span>
