@@ -23,6 +23,9 @@ const proseCSS = [
   "prose-headings:before:sm:-mt-40",
   "prose-li:mt-0",
   "prose-li:mb-0",
+  // Blockquotes are used for notes, not citations: drop the quotation marks the typography plugin wraps them in.
+  "[&_blockquote_p:first-of-type]:before:content-none",
+  "[&_blockquote_p:last-of-type]:after:content-none",
 ].join(" ");
 
 const tocEnabled = tocHeadings.length > 0 ? true : false;
