@@ -1,0 +1,19 @@
+---
+interface Props {
+  tags: string[];
+  className?: string;
+}
+
+const { tags, className = "" } = Astro.props;
+---
+
+{
+  tags.length > 0 && (
+    // not-prose: keep the typography styles of the Markdown layout away from the list
+    <ul class:list={["not-prose flex flex-wrap gap-x-2 gap-y-1.5", className]} aria-label="Tags">
+      {tags.map((tag) => (
+        <li class="rounded-md bg-slate-100 px-2 py-0.5 text-xs text-slate-600">{tag}</li>
+      ))}
+    </ul>
+  )
+}
