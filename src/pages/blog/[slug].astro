@@ -1,6 +1,7 @@
 ---
 import { getEntry, render } from "astro:content";
 import Markdown from "../../layouts/Markdown.astro";
+import Tags from "../../components/Tags.astro";
 import Image from "../../components/MyImage.astro";
 import { excerptFromMarkdown } from "../../utils/seo";
 
@@ -25,6 +26,7 @@ const image = images[`../../content/blog/images/${entry.data.image}`]();
     <span>{entry.data.date}</span>
     <span>{entry.data.timetoreadmins} min read</span>
   </div>
-  <Image src={image} alt="title image" className="w-full" width="1920" height="1080" />
+  <Tags tags={entry.data.tags} className="mt-3" />
+  <Image src={image} alt={entry.data.imageAlt} className="w-full" width="1920" height="1080" />
   <Content />
 </Markdown>

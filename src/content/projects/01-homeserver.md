@@ -3,8 +3,10 @@ title: Homeserver
 summary: A homeserver for redundant and secure data storage and service hosting, built to be replicated by others.
 slug: homeserver
 titleImages: 
-  - homeserver/overview.jpg
-  - homeserver/pfsense-blade.jpg
+  - src: homeserver/overview.jpg
+    alt: "Overview of the homeserver"
+  - src: homeserver/pfsense-blade.jpg
+    alt: "pfSense blade of the homeserver"
 tags: 
   - homeserver
   - computer

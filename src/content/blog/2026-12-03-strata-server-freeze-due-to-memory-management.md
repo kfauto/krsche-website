@@ -2,6 +2,7 @@
 title: "My Local AI Server (Strata) froze with 11 GiB of RAM free"
 description: "A single chat request with a few images took down my whole inference server. Why the memory graph looked fine, and the Docker memory limit that fixes it."
 image: "2026-12-03-strata-title-memory-graph.png"
+imageAlt: "Memory graph of the Strata server: flat, with a red swap band on top and about 11 GiB free, right up to the gap at the freeze"
 timetoreadmins: 7
 slug: "strata-server-freeze-due-to-memory-management"
 date: "03.12.2026"
@@ -20,8 +21,8 @@ One caveat: Prometheus only takes a sample every 15 seconds, and once the machin
 
 Still, what the graph did show was accurate. I just read it wrong. Two other panels told the real story: memory pressure jumped above 80%, and the CPU went to 91% kernel time on all 12 threads. The kernel was busy hunting for memory, and nothing else got to run.
 
-![2026-12-03-strata-pressure-stall-info.png](./images/2026-12-03-strata-pressure-stall-info.png)
-![2026-12-03-strata-cpu-kernel-time.png](./images/2026-12-03-strata-cpu-kernel-time.png)
+![Memory pressure panel (pressure stall information) jumping above 80%](./images/2026-12-03-strata-pressure-stall-info.png)
+![CPU panel showing 91% kernel time on all 12 threads](./images/2026-12-03-strata-cpu-kernel-time.png)
 
 Three things came together:
 

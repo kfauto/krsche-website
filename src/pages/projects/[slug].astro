@@ -27,11 +27,11 @@ const images = import.meta.glob("/src/content/projects/images/**/*.{jpeg,jpg,png
           <a class="titleImageLink" href="#">
             <div class="flex h-56 w-full flex-row sm:h-64 lg:h-80">
               <Image
-                src={images[`/src/content/projects/images/${image}`]()}
+                src={images[`/src/content/projects/images/${image.src}`]()}
                 className="my-0 h-full w-1 grow object-cover"
                 width="600"
                 height="800"
-                alt=""
+                alt={image.alt}
                 loading="lazy"
                 decoding="async"
               />

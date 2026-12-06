@@ -2,6 +2,7 @@
 title: "TCPDump: How to find out which network requests are made by your tools?"
 description: "How to capture network traffic with tcpdump to see which URLs a tool like docker pull tries to access, so you can allow them in your firewall."
 image: 2024-08-20-tcpdump-askubuntu.png
+imageAlt: "AskUbuntu thread on how to inspect the outgoing HTTP requests of a single application"
 timetoreadmins: 5
 slug: tcpdump-observe-network-requests
 date: 20.08.2024
@@ -51,7 +52,7 @@ From the internet I then learned that the following URLs are also relevant for d
 
 So the final list of URLs I added to my Firewall were these five, as you can see in the screenshot.
 
-![2024-08-20-pfsense-screenshot.png](./images/2024-08-20-pfsense-screenshot.png)
+![pfSense screenshot showing the five Docker URLs added to the firewall](./images/2024-08-20-pfsense-screenshot.png)
 
 Hope that helped, I'll definitely make use of this more often.
 
