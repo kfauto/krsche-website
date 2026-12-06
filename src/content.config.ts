@@ -4,19 +4,6 @@ import { z } from "astro/zod";
 import { BLOG_DATE_PATTERN } from "./utils/date";
 
 // see https://docs.astro.build/en/guides/content-collections/
-const projectsCollection = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
-  schema: z.object({
-    title: z.string(),
-    summary: z.string(),
-    tags: z.array(z.string()),
-    // "src" is relative to src/content/projects/images, "alt" describes the image for people who cannot see it
-    titleImages: z.array(
-      z.object({ src: z.string(), alt: z.string().trim().min(1) }),
-    ),
-  }),
-});
-
 const blogCollection = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
   schema: z.object({
@@ -34,6 +21,5 @@ const blogCollection = defineCollection({
 
 // Below keys should match collections directory name in "src/content"
 export const collections = {
-  projects: projectsCollection,
   blog: blogCollection,
 };
