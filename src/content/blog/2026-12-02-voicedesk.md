@@ -2,7 +2,7 @@
 title: "voicedesk: a small web UI for my own speech servers"
 description: "voicedesk is a small self-hosted web app for my own speech-to-text and text-to-speech servers: one tab turns audio into text, the other text into audio."
 image: 2026-12-02-voicedesk-speech-to-text.png
-imageAlt: "voicedesk's Speech to Text tab after transcribing a six-second recording in 3.2 seconds"
+imageAlt: "voicedesk's Speech to Text tab after transcribing a six-second recording in 3.2 seconds, with the transcript 'Hello world, great to see you!'"
 timetoreadmins: 5
 slug: voicedesk
 date: 02.12.2026

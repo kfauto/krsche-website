@@ -2,7 +2,7 @@
 title: My scratchpad, and why you should have one too!
 description: "My scratchpad is the place I go to for playing around with new things and testing stuff. Here is why you should have one too."
 image: 2024-01-05-title.png
-imageAlt: "Screenshot accompanying the scratchpad post"
+imageAlt: "VS Code with the scratchpad repository open: one folder per topic, such as Advent of Code, Azure, C/C++, Docker, Kubernetes, networking and Rust, and the CMakeLists.txt of a small C++ library example with GoogleTest"
 timetoreadmins: 2
 slug: my-scratchpad
 date: 05.01.2024
