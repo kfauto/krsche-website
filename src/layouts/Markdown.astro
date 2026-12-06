@@ -34,6 +34,13 @@ const proseCSS = [
   // Blockquotes are used for notes, not citations: drop the quotation marks the typography plugin wraps them in.
   "[&_blockquote_p:first-of-type]:before:content-none",
   "[&_blockquote_p:last-of-type]:after:content-none",
+  // Drop the backticks the typography plugin wraps code in and mark inline code (not code blocks) with a subtle background instead.
+  "prose-code:before:content-none",
+  "prose-code:after:content-none",
+  "[&_:not(pre)>code]:rounded",
+  "[&_:not(pre)>code]:bg-slate-100",
+  "[&_:not(pre)>code]:px-1",
+  "[&_:not(pre)>code]:py-0.5",
 ].join(" ");
 
 const tocEnabled = tocHeadings.length > 0 ? true : false;
