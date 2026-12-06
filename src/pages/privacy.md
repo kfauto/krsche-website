@@ -1,6 +1,7 @@
 ---
 layout: '../layouts/Markdown.astro'
 title: 'Privacy Policy'
+description: "Privacy policy of Fabian Kirschner's personal website: what information is processed when you visit it, and by whom."
 ---
 # Privacy Policy
 

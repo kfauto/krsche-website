@@ -1,5 +1,6 @@
 ---
 title: My scratchpad, and why you should have one too!
+description: "My scratchpad is the place I go to for playing around with new things and testing stuff. Here is why you should have one too."
 image: 2024-01-05-title.png
 timetoreadmins: 2
 slug: my-scratchpad

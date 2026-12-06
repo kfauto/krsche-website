@@ -1,5 +1,6 @@
 ---
 title: "My Local AI Server (Strata) froze with 11 GiB of RAM free"
+description: "A single chat request with a few images took down my whole inference server. Why the memory graph looked fine, and the Docker memory limit that fixes it."
 image: "2026-12-03-strata-title-memory-graph.png"
 timetoreadmins: 7
 slug: "strata-server-freeze-due-to-memory-management"

@@ -18,6 +18,8 @@ const blogCollection = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
   schema: z.object({
     title: z.string(),
+    // Meta description for search results (ideally 110-160 characters). Without it an excerpt of the post body is used.
+    description: z.string().optional(),
     timetoreadmins: z.number(),
     date: z.string().regex(BLOG_DATE_PATTERN, "date must be in the format DD.MM.YYYY"),
     tags: z.array(z.string()),

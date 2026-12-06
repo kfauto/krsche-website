@@ -1,8 +1,14 @@
 ---
 import RootWithHeaderAndFooter from "./RootWithHeaderAndFooter.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
 ---
 
-<RootWithHeaderAndFooter>
+<RootWithHeaderAndFooter title={title} description={description}>
   <div class="h-full w-full px-4 py-4">
     <slot />
   </div>

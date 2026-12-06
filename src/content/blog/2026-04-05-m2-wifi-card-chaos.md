@@ -1,5 +1,6 @@
 ---
 title: "Buying the right M.2 WiFi Card for your PC is more complicated than you think!"
+description: "Adding WiFi to my backup server: which Intel M.2 WiFi cards work on AMD, which antenna cables and connectors you need, and what it all cost."
 image: 2026-04-05-notebook-sketch.jpg
 timetoreadmins: 2
 slug: m2-wifi-card-chaos
