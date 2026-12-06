@@ -14,8 +14,7 @@ export default defineConfig({
     icon({
       include: {
         mdi: ["github", "linkedin"],
-        tabler: ["mail", "chevron-down"],
-        maki: ["arrow"],
+        tabler: ["mail"],
       },
     }),
   ],

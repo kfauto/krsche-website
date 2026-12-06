@@ -1,23 +1,16 @@
 ---
 import RootWithHeaderAndFooter from "./RootWithHeaderAndFooter.astro";
 import { Fragment } from "react";
-import { Icon } from "astro-icon/components";
-import type { MarkdownHeading } from "astro";
-const lgBreakPointPx = 1024;
 
 interface Props {
   /** Title of the page without the site name, used for the <title> tag. */
   title?: string;
   /** Meta description of the page. */
   description?: string;
-  /** Text of the first entry in the table of contents, which links to the heading with the id `titleSlug`. */
-  tocTitle?: string;
-  titleSlug?: string;
-  tocHeadings?: MarkdownHeading[];
   /** Set by Astro when this layout is used via the `layout` frontmatter field of a markdown page. */
   frontmatter?: { title?: string; description?: string };
 }
-const { tocHeadings = [], tocTitle = "Overview", titleSlug = "", frontmatter } = Astro.props;
+const { frontmatter } = Astro.props;
 const { title = frontmatter?.title, description = frontmatter?.description } = Astro.props;
 
 const proseCSS = [
@@ -35,56 +28,11 @@ const proseCSS = [
   "[&_blockquote_p:first-of-type]:before:content-none",
   "[&_blockquote_p:last-of-type]:after:content-none",
 ].join(" ");
-
-const tocEnabled = tocHeadings.length > 0 ? true : false;
-if (tocEnabled) {
-  tocHeadings.unshift({
-    depth: 1,
-    slug: titleSlug,
-    text: tocTitle,
-  });
-}
 ---
 
 <RootWithHeaderAndFooter title={title} description={description}>
   <div class="mx-auto flex w-full max-w-screen-xl flex-col justify-around pb-4 lg:flex-row-reverse lg:justify-start">
-    {
-      tocEnabled && (
-        <div class="fixed top-20 flex w-full flex-col bg-white pt-2 text-sm sm:top-24 lg:fixed lg:h-full  lg:w-64 lg:border-l lg:pl-4 lg:pt-4">
-          <div class="flex h-10 border-b pb-2 pl-4 lg:hidden">
-            <button id="btnToggleToc" class="flex cursor-pointer items-center rounded-lg border-[1px] border-solid border-slate-300 px-2 text-slate-500">
-              <span>On this page</span>
-              <Icon id="tocChevron" class="ml-2 w-5 -rotate-90 transition-all" name="tabler:chevron-down" />
-            </button>
-            <div class="ml-3 mt-auto flex h-full items-center">
-              <div>
-                <a id="tocCurrentSectionText" href="" />
-              </div>
-            </div>
-          </div>
-          <div>
-            <h2 class="hidden pb-2 text-lg font-bold lg:block">On this page</h2>
-          </div>
-          <div id="tocDropdown" class="hidden border-b pb-1 pr-4 shadow-lg lg:block lg:overflow-y-scroll lg:border-b-0 lg:pr-2 lg:shadow-none">
-            <ul class=" text-slate-500">
-              {tocHeadings.map((heading: MarkdownHeading) => (
-                // <li class={"border-b pr-2" + "pl-" + (heading.depth * 2).toString()}>
-                <li id={"tocListItem" + heading.slug} class="h-8 rounded-md border-b px-2 last:border-none lg:h-7 lg:border-none">
-                  <div class="flex h-full items-center">
-                    <a href={"#" + heading.slug} class="flex w-full justify-between pl-4 pr-1 lg:pl-0">
-                      <span class="overflow-clip text-nowrap">{heading.text}</span>
-                      <Icon id="tocCurrentCheckmark" class="my-auto hidden h-4 w-3 rotate-180 text-blue-700" name="maki:arrow" />
-                    </a>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      )
-    }
-
-    <div class={"mt-10 w-full px-4 py-8 lg:px-10" + (tocEnabled ? " lg:mr-64" : "")}>
+    <div class="mt-10 w-full px-4 py-8 lg:px-10">
       <div class={"prose prose-slate mx-auto w-full max-w-[1240px] " + proseCSS}>
         <slot class="" />
       </div>
@@ -98,96 +46,6 @@ if (tocEnabled) {
   }
 </style>
 
-<!-- The define:vars directive disables VITE processing of the whole script block - therefore typescript is also not supported. 
-     But this is still better than the alternative of having to create a custom html element and injecting the data there. 
-     At least for now. -->
-<script is:inline define:vars={{ tocHeadings: tocHeadings, lgBreakPointPx: lgBreakPointPx }}>
-  const btnToggleToc = document.getElementById("btnToggleToc");
-  const tocDropdown = document.getElementById("tocDropdown");
-  const tocChevron = document.getElementById("tocChevron");
-  const tocListItems = Array.from(document.querySelectorAll('[id^="tocListItem"]'));
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const activeClasses = ["font-semibold", "text-slate-900", "[&_svg]:block", "lg:[&_svg]:hidden", "lg:bg-slate-700", "lg:text-white"];
-
-      for (let i = 0; i < entries.length; i++) {
-        const entry = entries[i];
-        if (entry.isIntersecting) {
-          tocListItems.forEach((item) => activeClasses.map((cssClass) => item?.classList.remove(cssClass)));
-
-          activeClasses.map((cssClass) => document.getElementById("tocListItem" + entry.target.id)?.classList.add(cssClass));
-          document.getElementById("tocCurrentSectionText").textContent = entry.target.textContent;
-          document.getElementById("tocCurrentSectionText").setAttribute("href", "#" + entry.target.id);
-          break;
-        }
-      }
-    },
-    {
-      rootMargin: "96px 0% -67%",
-      threshold: 1,
-    },
-  );
-
-  const modifyObserver = (headings, start) => {
-    headings.forEach((heading) => {
-      const elem = document.getElementById(heading.slug);
-      if (elem) {
-        if (start) {
-          observer.observe(elem);
-        } else {
-          observer.unobserve(elem);
-        }
-      } else {
-        console.error("Error: Getting heading-elem");
-      }
-    });
-  };
-
-  const startObserving = (headings) => {
-    modifyObserver(headings, true);
-  };
-
-  const stopObserving = (headings) => {
-    modifyObserver(headings, false);
-  };
-
-  const toggleToc = () => {
-    ["-rotate-90"].map((val) => tocChevron?.classList.toggle(val));
-    ["hidden"].map((val) => tocDropdown?.classList.toggle(val));
-
-    if (tocDropdown?.classList.contains("hidden")) {
-      startObserving(tocHeadings);
-    } else {
-      stopObserving(tocHeadings);
-    }
-  };
-
-  const footerObserver = new IntersectionObserver(
-    (entries) => {
-      // should only be one entry but still its an array so lets foreach
-      entries.forEach((entry) => {
-        if (window.screen.width >= lgBreakPointPx) {
-          const heightAbove = tocDropdown.getBoundingClientRect().top;
-          const currentFooterHeight = entry.intersectionRect.height;
-          tocDropdown.style.setProperty("height", window.screen.height - heightAbove - currentFooterHeight + "px");
-        }
-      });
-    },
-    {
-      threshold: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1],
-    },
-  );
-  footerObserver.observe(document.getElementById("footer"));
-
-  // plumbing
-  btnToggleToc?.addEventListener("click", toggleToc);
-  tocListItems.forEach((item) => {
-    // close toc when an entry has been clicked
-    item?.addEventListener("click", () => {
-      toggleToc();
-    });
-  });
-  startObserving(tocHeadings);
+<script is:inline>
   window.onbeforeunload = () => window.scrollTo(0, 0); // to scroll back to the heading on reload and prevent creeping down (not working ideally on chrome yet)
 </script>
