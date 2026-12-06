@@ -1,5 +1,6 @@
 # --- Line Endings ---
-* text eol=auto
+# Let git detect text files (binary files are left alone) and store them with LF line endings.
+* text=auto
 *.sh text eol=lf
 .bash* text eol=lf
 
@@ -13,14 +14,14 @@
 *.rar filter=lfs diff=lfs merge=lfs -text
 # Documents
 *.pdf filter=lfs diff=lfs merge=lfs -text
-# Images
-*.gif filter=lfs diff=lfs merge=lfs -text
-*.ico filter=lfs diff=lfs merge=lfs -text
-*.jpg filter=lfs diff=lfs merge=lfs -text
-*.jpeg filter=lfs diff=lfs merge=lfs -text
-*.png filter=lfs diff=lfs merge=lfs -text
-*.psd filter=lfs diff=lfs merge=lfs -text
-*.webp filter=lfs diff=lfs merge=lfs -text
+# Images (case-insensitive, cameras often write .JPG)
+*.[gG][iI][fF] filter=lfs diff=lfs merge=lfs -text
+*.[iI][cC][oO] filter=lfs diff=lfs merge=lfs -text
+*.[jJ][pP][gG] filter=lfs diff=lfs merge=lfs -text
+*.[jJ][pP][eE][gG] filter=lfs diff=lfs merge=lfs -text
+*.[pP][nN][gG] filter=lfs diff=lfs merge=lfs -text
+*.[pP][sS][dD] filter=lfs diff=lfs merge=lfs -text
+*.[wW][eE][bB][pP] filter=lfs diff=lfs merge=lfs -text
 # Fonts
 *.woff2 filter=lfs diff=lfs merge=lfs -text
 # Other
