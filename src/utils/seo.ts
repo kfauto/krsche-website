@@ -6,7 +6,7 @@ export const SITE_TAGLINE = "A software developer branching out";
 
 /** Meta description of the home page and fallback for every page without its own description. */
 export const SITE_DESCRIPTION =
-  "Personal website of Fabian Kirschner, a software developer branching out. Blog posts and projects about software, Linux, homeservers, local AI and hardware.";
+  "Personal website of Fabian Kirschner, a software developer branching out. Blog posts about software, Linux, homeservers, local AI and hardware.";
 
 /** Search engines show roughly this many characters of a meta description. */
 const DESCRIPTION_MAX_LENGTH = 160;
