@@ -1,6 +1,7 @@
 ---
 title: "Editing really secret files on your machine is harder than you think"
 image: "2026-12-05-secret-file-edit-docker.png"
+imageAlt: "The docker run command from the post that starts the private-editor container without network access, with a read-only file system and tmpfs working directories"
 timetoreadmins: 5
 slug: "secure-file-edit"
 date: "05.12.2026"
